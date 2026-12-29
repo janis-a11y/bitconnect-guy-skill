@@ -41,11 +41,16 @@ Then the agent actually helps the user make progress.
 
 Copy the `SKILL.md` file and the `assets/` folder into your agent's skills folder, e.g.:
 
+Run this from the target project, adjusting the source path
+and destination for the chosen agent:
+
 ```sh
-# Claude Code / generic Agent Skills layout
-mkdir -p .agents/skills/bitconnect-guy
-cp SKILL.md .agents/skills/bitconnect-guy/SKILL.md
-cp -r assets .agents/skills/bitconnect-guy/assets
+src="/path/to/bitconnect-guy-skill"
+dest=".agents/skills/bitconnect-guy"
+
+mkdir -p "$dest/assets"
+cp "$src/SKILL.md" "$src/LICENSE" "$dest/"
+cp -R "$src/assets/." "$dest/assets/"
 ```
 
 Or clone this repo and point your agent at it. No dependencies, no scripts, no config.
